@@ -1,0 +1,23 @@
+name: Test Greetings Action
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run Greetings Action
+        id: greet
+        uses: abengtss-max/azure-greetings-action@v1
+        with:
+          azure-region: 'westeurope'
+          user-name: 'GitHub Actions User'
+
+      - name: Display Outputs
+        run: |
+          echo "Greeting: ${{ steps.greet.outputs.greeting-message }}"
+          echo "Timestamp: ${{ steps.greet.outputs.timestamp }}"
