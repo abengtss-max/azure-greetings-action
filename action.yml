@@ -1,0 +1,27 @@
+name: 'Azure Greetings'
+description: 'A container action that greets Azure users'
+author: 'Ali Bengtsson'
+
+inputs:
+  azure-region:
+    description: 'Azure region to display'
+    required: true
+    default: 'eastus'
+  user-name:
+    description: 'Name of the user to greet'
+    required: false
+    default: 'Azure Developer'
+
+outputs:
+  greeting-message:
+    description: 'The generated greeting message'
+  timestamp:
+    description: 'Time when greeting was generated'
+
+runs:
+  using: 'docker'
+  image: 'Dockerfile'
+
+branding:
+  icon: 'cloud'
+  color: 'blue'
